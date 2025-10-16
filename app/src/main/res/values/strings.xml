@@ -127,4 +127,7 @@
     <string name="date_exact">Date (dd/MM/yyyy)</string>
     <string name="no_results">No results found</string>
 
+    <!-- Observations empty state -->
+    <string name="no_observations_yet">No observations yet. Add one above.</string>
+
 </resources>

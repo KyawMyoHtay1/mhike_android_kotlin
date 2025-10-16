@@ -8,12 +8,16 @@
     <EditText
         android:id="@+id/etNamePrefix"
         android:hint="@string/name_prefix"
+        android:inputType="textPersonName"
+        android:autofillHints="name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
     <EditText
         android:id="@+id/etLocation"
         android:hint="@string/location_optional"
+        android:inputType="textPostalAddress"
+        android:autofillHints="postalAddress"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp" />
@@ -48,6 +52,8 @@
     <EditText
         android:id="@+id/etDate"
         android:hint="@string/date_exact"
+        android:inputType="date"
+        android:autofillHints="date"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp" />
