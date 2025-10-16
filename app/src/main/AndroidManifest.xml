@@ -23,6 +23,7 @@
         <activity android:name=".ActivityAddHike"/>
         <activity android:name=".ActivityViewHikes"/>
         <activity android:name=".ActivityObservations"/>
+        <activity android:name=".ActivitySearch"/>
 
 
     </application>

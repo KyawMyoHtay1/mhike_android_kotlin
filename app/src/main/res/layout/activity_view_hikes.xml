@@ -4,23 +4,41 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <!-- Add Hike Button -->
-    <Button
-        android:id="@+id/btnAddHike"
-        android:layout_width="wrap_content"
+    <!-- Action row -->
+    <LinearLayout
+        android:id="@+id/actionRow"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_alignParentEnd="true"
-        android:backgroundTint="@color/secondary_color"
-        android:text="@string/btn_add_hike"
-        android:textColor="@color/white" />
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/search" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="0dp" />
+
+        <Button
+            android:id="@+id/btnAddHike"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/secondary_color"
+            android:text="@string/btn_add_hike"
+            android:textColor="@color/white" />
+    </LinearLayout>
 
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewHikes"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/btnAddHike"
+        android:layout_below="@id/actionRow"
         android:layout_above="@id/btnResetDB"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp" />

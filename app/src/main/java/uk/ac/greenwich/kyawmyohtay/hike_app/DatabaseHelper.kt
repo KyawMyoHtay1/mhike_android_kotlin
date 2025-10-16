@@ -301,4 +301,100 @@ class DatabaseHelper(context: Context) :
     private fun android.database.Cursor.getDoubleOrNull(columnIndex: Int): Double? {
         return if (isNull(columnIndex)) null else getDouble(columnIndex)
     }
+
+    // --- Search helpers ---
+
+    fun searchHikesByNamePrefix(prefix: String): List<Hike> {
+        val list = mutableListOf<Hike>()
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_HIKES,
+            null,
+            "$COLUMN_NAME LIKE ?",
+            arrayOf("$prefix%"),
+            null,
+            null,
+            "$COLUMN_NAME COLLATE NOCASE ASC"
+        )
+        if (cursor.moveToFirst()) {
+            do {
+                list.add(
+                    Hike(
+                        id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),
+                        name = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAME)),
+                        location = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_LOCATION)),
+                        date = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DATE)),
+                        parking = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PARKING)),
+                        length = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_LENGTH)),
+                        difficulty = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DIFFICULTY)),
+                        description = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION)),
+                        trailType = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TRAIL_TYPE)),
+                        duration = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_DURATION)),
+                        elevation = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_ELEVATION)),
+                        weather = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_WEATHER)),
+                        accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY)),
+                        tags = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TAGS))
+                    )
+                )
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        db.close()
+        return list
+    }
+
+    fun searchHikesAdvanced(
+        name: String?,
+        location: String?,
+        minLength: Double?,
+        maxLength: Double?,
+        date: String?
+    ): List<Hike> {
+        val selectionParts = mutableListOf<String>()
+        val args = mutableListOf<String>()
+        if (!name.isNullOrBlank()) { selectionParts.add("$COLUMN_NAME LIKE ? COLLATE NOCASE"); args.add("%$name%") }
+        if (!location.isNullOrBlank()) { selectionParts.add("$COLUMN_LOCATION LIKE ? COLLATE NOCASE"); args.add("%$location%") }
+        if (minLength != null) { selectionParts.add("$COLUMN_LENGTH >= ?"); args.add(minLength.toString()) }
+        if (maxLength != null) { selectionParts.add("$COLUMN_LENGTH <= ?"); args.add(maxLength.toString()) }
+        if (!date.isNullOrBlank()) { selectionParts.add("$COLUMN_DATE = ?"); args.add(date) }
+
+        val selection = if (selectionParts.isEmpty()) null else selectionParts.joinToString(" AND ")
+
+        val list = mutableListOf<Hike>()
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_HIKES,
+            null,
+            selection,
+            if (args.isEmpty()) null else args.toTypedArray(),
+            null,
+            null,
+            "$COLUMN_NAME COLLATE NOCASE ASC"
+        )
+        if (cursor.moveToFirst()) {
+            do {
+                list.add(
+                    Hike(
+                        id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),
+                        name = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAME)),
+                        location = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_LOCATION)),
+                        date = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DATE)),
+                        parking = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PARKING)),
+                        length = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_LENGTH)),
+                        difficulty = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DIFFICULTY)),
+                        description = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION)),
+                        trailType = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TRAIL_TYPE)),
+                        duration = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_DURATION)),
+                        elevation = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_ELEVATION)),
+                        weather = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_WEATHER)),
+                        accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY)),
+                        tags = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TAGS))
+                    )
+                )
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        db.close()
+        return list
+    }
 }

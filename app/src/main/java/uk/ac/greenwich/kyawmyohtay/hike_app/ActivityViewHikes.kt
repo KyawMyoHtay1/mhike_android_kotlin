@@ -17,6 +17,7 @@ class ActivityViewHikes : AppCompatActivity() {
     private lateinit var adapter: HikeAdapter
     private lateinit var btnResetDB: Button
     private lateinit var btnAddHike: Button
+    private lateinit var btnSearch: Button
     private lateinit var tvEmpty: android.widget.TextView
 
     // Activity result launcher to refresh list after adding/editing
@@ -36,6 +37,7 @@ class ActivityViewHikes : AppCompatActivity() {
         tvEmpty = findViewById(R.id.tvEmptyHikes)
 
         btnAddHike = findViewById(R.id.btnAddHike)
+        btnSearch = findViewById(R.id.btnSearch)
         btnResetDB = findViewById(R.id.btnResetDB)
 
         dbHelper = DatabaseHelper(this)
@@ -46,6 +48,11 @@ class ActivityViewHikes : AppCompatActivity() {
         btnAddHike.setOnClickListener {
             val intent = Intent(this@ActivityViewHikes, ActivityAddHike::class.java)
             addEditLauncher.launch(intent)
+        }
+
+        // Search button click
+        btnSearch.setOnClickListener {
+            startActivity(Intent(this@ActivityViewHikes, ActivitySearch::class.java))
         }
 
         // Reset Database button click
