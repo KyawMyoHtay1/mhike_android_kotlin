@@ -113,6 +113,11 @@
         <string name="title_home">Home</string>
         <string name="title_add_hike">Add Hike</string>
         <string name="title_view_hikes">View Hikes</string>
+    <string name="home_title">Welcome to M-Hike</string>
+    <string name="home_subtitle">Plan hikes, track observations, and find trails</string>
+    <string name="quick_add_hike">Add a new hike</string>
+    <string name="quick_view_hikes">View your hikes</string>
+    <string name="quick_search">Search hikes</string>
     <string name="title_search">Search Hikes</string>
     <string name="search">Search</string>
     <string name="name_prefix">Name prefix</string>
