@@ -1,0 +1,113 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">M-Hike</string>
+
+    <!-- Main Activity Buttons -->
+    <string name="btn_add_hike">Add Hike</string>
+    <string name="btn_view_hikes">View Hikes</string>
+
+    <!-- Add/Edit Hike Screen Titles & Actions -->
+    <string name="add_hike_title">Add New Hike</string>
+    <string name="save_hike">Save Hike</string>
+    <string name="update_hike">Update Hike</string>
+    <string name="confirm_new_hike">Confirm New Hike</string>
+
+    <!-- Hike Details Fields -->
+    <string name="hike_name">Hike Name</string>
+    <string name="hike_name_hint">Enter hike name</string>
+    <string name="location">Location</string>
+    <string name="location_hint">Enter location</string>
+    <string name="date_of_hike">Date of Hike</string>
+    <string name="date_hint">Select date</string>
+    <string name="parking_available">Parking Available</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="length">Length (km)</string>
+    <string name="length_hint">Enter length</string>
+    <string name="difficulty">Level of Difficulty</string>
+    <string name="description">Description (Optional)</string>
+    <string name="description_hint">Optional notes</string>
+    <string name="trail_type">Trail Type</string>
+    <string name="trail_type_hint">Loop / Linear / Other</string>
+    <string name="hike_duration">Duration (hours)</string>
+    <string name="hike_duration_hint">Enter duration</string>
+    <string name="elevation_gain">Elevation Gain (meters)</string>
+    <string name="elevation_gain_hint">Enter elevation gain</string>
+    <string name="weather_season">Weather / Season</string>
+    <string name="accessibility">Accessibility</string>
+    <string name="family_friendly">Family-friendly</string>
+
+    <!-- Error messages -->
+    <string name="error_hike_name">Hike name is required</string>
+    <string name="error_location">Location is required</string>
+    <string name="error_date">Date is required</string>
+    <string name="error_parking">Please select parking</string>
+    <string name="error_length">Please enter a valid positive length</string>
+    <string name="error_difficulty">Please select difficulty</string>
+    <string name="error_duration">Please enter a valid positive duration</string>
+    <string name="error_elevation">Please enter a valid elevation</string>
+    <string name="error_weather">Please select weather/season</string>
+
+    <!-- Hike Confirmation & Feedback -->
+    <string name="hike_saved">Hike saved successfully!</string>
+    <string name="hike_updated">Hike updated successfully!</string>
+    <string name="hike_deleted">Hike deleted</string>
+
+    <!-- Labels with placeholders -->
+    <string name="hike_name_label">%1$s</string>
+    <string name="location_label">%1$s</string>
+    <string name="date_label">%1$s</string>
+    <string name="parking_label">Parking: %1$s</string>
+    <string name="length_label">Length: %1$.2f km</string>
+    <string name="difficulty_label">Difficulty: %1$s</string>
+    <string name="description_label">Description: %1$s</string>
+    <string name="trail_type_label">Trail Type: %1$s</string>
+    <string name="duration_label">Duration: %1$.2f hrs</string>
+    <string name="elevation_label">Elevation Gain: %1$.2f m</string>
+    <string name="weather_label">Weather/Season: %1$s</string>
+    <string name="accessibility_label">Accessibility: %1$s</string>
+
+    <!-- Delete Hike Confirmation -->
+    <string name="confirm_delete">Delete Hike</string>
+    <string name="delete_hike_message">Are you sure you want to delete &quot;%1$s&quot;?</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <!-- Generic Buttons -->
+    <string name="edit">Edit</string>
+    <string name="reset_database">Reset Database</string>
+
+    <!-- Spinner options -->
+    <string-array name="difficulty_levels">
+        <item>Select</item>
+        <item>Easy</item>
+        <item>Moderate</item>
+        <item>Hard</item>
+    </string-array>
+
+    <string-array name="weather_seasons">
+        <item>Select</item>
+        <item>Spring</item>
+        <item>Summer</item>
+        <item>Autumn</item>
+        <item>Winter</item>
+    </string-array>
+
+    <string name="observations">Observations</string>
+
+        <string name="add_observation">Add Observation</string>
+        <string name="observation_hint">Observation</string>
+        <string name="comment_hint">Comment (optional)</string>
+        <string name="add_button">Add</string>
+        <string name="all_observations">All Observations</string>
+
+        <!-- Existing strings -->
+
+        <string name="observation">Observation</string>
+        <string name="comment_optional">Comment (optional)</string>
+
+        <string name="title_home">Home</string>
+        <string name="title_add_hike">Add Hike</string>
+        <string name="title_view_hikes">View Hikes</string>
+
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Add Hike Button -->
+    <Button
+        android:id="@+id/btnAddHike"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:backgroundTint="@color/secondary_color"
+        android:text="@string/btn_add_hike"
+        android:textColor="@color/white" />
+
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewHikes"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/btnAddHike"
+        android:layout_above="@id/btnResetDB"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Empty state text -->
+    <TextView
+        android:id="@+id/tvEmptyHikes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No hikes yet. Tap 'Add Hike' to create one."
+        android:textSize="16sp"
+        android:textColor="@color/primary_text"
+        android:layout_centerInParent="true"
+        android:visibility="gone"/>
+
+    <!-- Reset DB Button -->
+    <Button
+        android:id="@+id/btnResetDB"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="@string/reset_database"
+        android:backgroundTint="@android:color/holo_red_dark"
+        android:textColor="@color/white" />
+
+</RelativeLayout>
