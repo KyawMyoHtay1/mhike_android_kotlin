@@ -26,7 +26,7 @@ class ObservationAdapter(
     override fun onBindViewHolder(holder: ObservationViewHolder, position: Int) {
         val obs = observationList[position]
         holder.tvObservation.text = obs.observation
-        holder.tvTime.text = obs.time
+        holder.tvTime.text = obs.time + (if (!obs.category.isNullOrEmpty()) "  •  ${obs.category}" else "")
         holder.tvComment.text = obs.comments ?: "No comments"
         holder.btnDelete.setOnClickListener { listener.onDelete(obs, position) }
         holder.btnEdit.setOnClickListener { listener.onEdit(obs, position) }

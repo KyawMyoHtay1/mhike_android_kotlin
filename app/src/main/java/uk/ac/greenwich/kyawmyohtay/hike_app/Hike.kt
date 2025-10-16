@@ -13,5 +13,6 @@ data class Hike(
     val duration: Double? = null,
     val elevation: Double? = null,
     val weather: String? = null,
-    val accessibility: String? = null
+    val accessibility: String? = null,
+    val tags: String? = null
 )

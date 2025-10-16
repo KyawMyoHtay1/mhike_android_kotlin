@@ -36,6 +36,8 @@
     <string name="weather_season">Weather / Season</string>
     <string name="accessibility">Accessibility</string>
     <string name="family_friendly">Family-friendly</string>
+    <string name="tags">Tags</string>
+    <string name="tags_hint">e.g., family, scenic, waterfall</string>
 
     <!-- Error messages -->
     <string name="error_hike_name">Hike name is required</string>
@@ -100,6 +102,8 @@
         <string name="comment_hint">Comment (optional)</string>
         <string name="add_button">Add</string>
         <string name="all_observations">All Observations</string>
+    <string name="category">Category</string>
+    <string name="select_category">Select category</string>
 
         <!-- Existing strings -->
 

@@ -5,5 +5,6 @@ data class Observation(
     val hikeId: Int,
     val observation: String,
     val time: String,
-    val comments: String?
+    val comments: String?,
+    val category: String?
 )

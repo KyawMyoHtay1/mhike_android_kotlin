@@ -11,7 +11,7 @@ class DatabaseHelper(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "m_hike.db"
-        private const val DATABASE_VERSION = 2 // <-- increment version for upgrade
+        private const val DATABASE_VERSION = 3 // increment version for new optional fields
 
         // Hike table
         const val TABLE_HIKES = "hikes"
@@ -28,6 +28,7 @@ class DatabaseHelper(context: Context) :
         const val COLUMN_ELEVATION = "elevation"
         const val COLUMN_WEATHER = "weather"
         const val COLUMN_ACCESSIBILITY = "accessibility"
+        const val COLUMN_TAGS = "tags"
 
         // Observation table
         const val TABLE_OBSERVATIONS = "observations"
@@ -36,6 +37,7 @@ class DatabaseHelper(context: Context) :
         const val COLUMN_OBSERVATION_TEXT = "observation"
         const val COLUMN_OBSERVATION_TIME = "time"
         const val COLUMN_OBSERVATION_COMMENT = "comment"
+        const val COLUMN_OBSERVATION_CATEGORY = "category"
     }
 
     override fun onConfigure(db: SQLiteDatabase?) {
@@ -60,7 +62,8 @@ class DatabaseHelper(context: Context) :
                 $COLUMN_DURATION REAL,
                 $COLUMN_ELEVATION REAL,
                 $COLUMN_WEATHER TEXT,
-                $COLUMN_ACCESSIBILITY TEXT
+                $COLUMN_ACCESSIBILITY TEXT,
+                $COLUMN_TAGS TEXT
             )
         """.trimIndent()
         db?.execSQL(createHikesTable)
@@ -73,6 +76,7 @@ class DatabaseHelper(context: Context) :
                 $COLUMN_OBSERVATION_TEXT TEXT NOT NULL,
                 $COLUMN_OBSERVATION_TIME TEXT NOT NULL,
                 $COLUMN_OBSERVATION_COMMENT TEXT,
+                $COLUMN_OBSERVATION_CATEGORY TEXT,
                 FOREIGN KEY($COLUMN_OBSERVATION_HIKE_ID) REFERENCES $TABLE_HIKES($COLUMN_ID) ON DELETE CASCADE
             )
         """.trimIndent()
@@ -94,6 +98,12 @@ class DatabaseHelper(context: Context) :
             """.trimIndent()
             db?.execSQL(createObservationsTable)
         }
+        if (oldVersion < 3) {
+            // Add tags column to hikes
+            db?.execSQL("ALTER TABLE $TABLE_HIKES ADD COLUMN $COLUMN_TAGS TEXT")
+            // Add category column to observations
+            db?.execSQL("ALTER TABLE $TABLE_OBSERVATIONS ADD COLUMN $COLUMN_OBSERVATION_CATEGORY TEXT")
+        }
     }
 
     // --- Insert a new hike ---
@@ -112,6 +122,7 @@ class DatabaseHelper(context: Context) :
             put(COLUMN_ELEVATION, hike.elevation)
             put(COLUMN_WEATHER, hike.weather)
             put(COLUMN_ACCESSIBILITY, hike.accessibility)
+            put(COLUMN_TAGS, hike.tags)
         }
         val id = db.insert(TABLE_HIKES, null, values)
         if (id == -1L) Log.e("DatabaseHelper", "Failed to insert hike: $hike")
@@ -135,6 +146,7 @@ class DatabaseHelper(context: Context) :
             put(COLUMN_ELEVATION, hike.elevation)
             put(COLUMN_WEATHER, hike.weather)
             put(COLUMN_ACCESSIBILITY, hike.accessibility)
+            put(COLUMN_TAGS, hike.tags)
         }
         val rows = db.update(TABLE_HIKES, values, "$COLUMN_ID=?", arrayOf(hike.id.toString()))
         if (rows == 0) Log.e("DatabaseHelper", "Failed to update hike: $hike")
@@ -178,7 +190,8 @@ class DatabaseHelper(context: Context) :
                     duration = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_DURATION)),
                     elevation = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_ELEVATION)),
                     weather = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_WEATHER)),
-                    accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY))
+                    accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY)),
+                    tags = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TAGS))
                 )
                 hikes.add(hike)
             } while (cursor.moveToNext())
@@ -210,7 +223,8 @@ class DatabaseHelper(context: Context) :
                 duration = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_DURATION)),
                 elevation = cursor.getDoubleOrNull(cursor.getColumnIndexOrThrow(COLUMN_ELEVATION)),
                 weather = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_WEATHER)),
-                accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY))
+                accessibility = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ACCESSIBILITY)),
+                tags = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TAGS))
             )
         }
         cursor.close()
@@ -220,13 +234,14 @@ class DatabaseHelper(context: Context) :
 
     // --- Observation CRUD operations ---
 
-    fun addObservation(hikeId: Int, observation: String, time: String, comment: String?): Long {
+    fun addObservation(hikeId: Int, observation: String, time: String, comment: String?, category: String?): Long {
         val db = writableDatabase
         val values = ContentValues().apply {
             put(COLUMN_OBSERVATION_HIKE_ID, hikeId)
             put(COLUMN_OBSERVATION_TEXT, observation)
             put(COLUMN_OBSERVATION_TIME, time)
             put(COLUMN_OBSERVATION_COMMENT, comment)
+            put(COLUMN_OBSERVATION_CATEGORY, category)
         }
         val id = db.insert(TABLE_OBSERVATIONS, null, values)
         db.close()
@@ -253,7 +268,8 @@ class DatabaseHelper(context: Context) :
                         hikeId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_HIKE_ID)),
                         observation = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_TEXT)),
                         time = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_TIME)),
-                        comments = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_COMMENT))
+                        comments = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_COMMENT)),
+                        category = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_OBSERVATION_CATEGORY))
                     )
                 )
             } while (cursor.moveToNext())
@@ -270,11 +286,12 @@ class DatabaseHelper(context: Context) :
         return rows
     }
 
-    fun updateObservation(id: Int, newObservation: String, newComment: String?) {
+    fun updateObservation(id: Int, newObservation: String, newComment: String?, newCategory: String?) {
         val db = writableDatabase
         val values = ContentValues().apply {
             put(COLUMN_OBSERVATION_TEXT, newObservation)
             put(COLUMN_OBSERVATION_COMMENT, newComment)
+            put(COLUMN_OBSERVATION_CATEGORY, newCategory)
         }
         db.update(TABLE_OBSERVATIONS, values, "$COLUMN_OBSERVATION_ID=?", arrayOf(id.toString()))
         db.close()

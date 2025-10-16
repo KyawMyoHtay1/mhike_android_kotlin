@@ -23,6 +23,7 @@ class ActivityAddHike : AppCompatActivity() {
     private lateinit var etElevation: EditText
     private lateinit var spWeather: Spinner
     private lateinit var switchAccessibility: SwitchCompat
+    private lateinit var etTags: EditText
     private lateinit var btnSubmit: Button
 
     private lateinit var dbHelper: DatabaseHelper
@@ -56,6 +57,7 @@ class ActivityAddHike : AppCompatActivity() {
         etElevation = findViewById(R.id.etElevation)
         spWeather = findViewById(R.id.spWeather)
         switchAccessibility = findViewById(R.id.switchAccessibility)
+        etTags = findViewById(R.id.etTags)
         btnSubmit = findViewById(R.id.btnSubmit)
     }
 
@@ -111,6 +113,7 @@ class ActivityAddHike : AppCompatActivity() {
         val elevation = etElevation.text.toString().toDoubleOrNull()
         val weather = spWeather.selectedItem?.toString() ?: ""
         val accessibility = if (switchAccessibility.isChecked) "Yes" else "No"
+        val tags = etTags.text.toString().trim()
 
         if (hikeName.isEmpty()) { showError(etHikeName, getString(R.string.error_hike_name)); return }
         if (location.isEmpty()) { showError(etLocation, getString(R.string.error_location)); return }
@@ -136,6 +139,7 @@ class ActivityAddHike : AppCompatActivity() {
             elevation = elevation,
             weather = weather,
             accessibility = accessibility
+            , tags = tags
         )
 
         AlertDialog.Builder(this)
