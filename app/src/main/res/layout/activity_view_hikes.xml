@@ -48,11 +48,12 @@
         android:id="@+id/tvEmptyHikes"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="No hikes yet. Tap 'Add Hike' to create one."
+        android:text="@string/empty_hikes_message"
         android:textSize="16sp"
         android:textColor="@color/primary_text"
         android:layout_centerInParent="true"
         android:visibility="gone"/>
+
 
     <!-- Reset DB Button -->
     <Button

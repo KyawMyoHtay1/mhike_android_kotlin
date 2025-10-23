@@ -25,9 +25,22 @@ class ObservationAdapter(
 
     override fun onBindViewHolder(holder: ObservationViewHolder, position: Int) {
         val obs = observationList[position]
+        val context = holder.itemView.context
+
+        // Set observation text
         holder.tvObservation.text = obs.observation
-        holder.tvTime.text = obs.time + (if (!obs.category.isNullOrEmpty()) "  •  ${obs.category}" else "")
-        holder.tvComment.text = obs.comments ?: "No comments"
+
+        // Set time with optional category using string resources
+        holder.tvTime.text = if (!obs.category.isNullOrEmpty()) {
+            context.getString(R.string.observation_time_category, obs.time, obs.category)
+        } else {
+            context.getString(R.string.observation_time_only, obs.time)
+        }
+
+        // Set comments with fallback string resource
+        holder.tvComment.text = obs.comments ?: context.getString(R.string.no_comments)
+
+        // Button click listeners
         holder.btnDelete.setOnClickListener { listener.onDelete(obs, position) }
         holder.btnEdit.setOnClickListener { listener.onEdit(obs, position) }
     }

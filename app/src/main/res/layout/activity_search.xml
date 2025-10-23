@@ -34,7 +34,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/min_length"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:autofillHints="none" />
 
         <View
             android:layout_width="8dp"
@@ -46,7 +47,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/max_length"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal"
+            android:autofillHints="none" />
     </LinearLayout>
 
     <EditText

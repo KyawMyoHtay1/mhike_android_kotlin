@@ -129,5 +129,10 @@
 
     <!-- Observations empty state -->
     <string name="no_observations_yet">No observations yet. Add one above.</string>
+    <string name="empty_hikes_message">No hikes yet. Tap \'Add Hike\' to create one.</string>
+
+    <string name="observation_time_category">%1$s  •  %2$s</string>
+    <string name="observation_time_only">%1$s</string>
+    <string name="no_comments">No comments</string>
 
 </resources>
