@@ -1,10 +1,12 @@
-package uk.ac.greenwich.kyawmyohtay.hike_app
+package uk.ac.greenwich.kyawmyohtay.hike_app.database
 
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.util.Log
+import uk.ac.greenwich.kyawmyohtay.hike_app.Hike
+import uk.ac.greenwich.kyawmyohtay.hike_app.Observation
 
 class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {

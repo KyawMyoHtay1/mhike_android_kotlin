@@ -8,10 +8,11 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.text.SimpleDateFormat
 import java.util.*
+import uk.ac.greenwich.kyawmyohtay.hike_app.database.DatabaseManager
 
 class ActivityObservations : AppCompatActivity() {
 
-    private lateinit var dbHelper: DatabaseHelper
+    private lateinit var dbManager: DatabaseManager
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ObservationAdapter
     private lateinit var edtObservation: EditText
@@ -27,7 +28,7 @@ class ActivityObservations : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_observations)
 
-        dbHelper = DatabaseHelper(this)
+        dbManager = DatabaseManager(this)
 
         // Get hike ID from intent
         hikeId = intent.getIntExtra("hikeId", -1)
@@ -66,7 +67,7 @@ class ActivityObservations : AppCompatActivity() {
 
             val currentTime = dateFormat.format(Date())
             val category = spCategory.selectedItem?.toString()?.takeIf { it != "Select category" }
-            dbHelper.addObservation(hikeId, obsText, currentTime, commentText, category)
+            dbManager.addObservation(hikeId, obsText, currentTime, commentText, category)
             edtObservation.text.clear()
             edtComment.text.clear()
             spCategory.setSelection(0)
@@ -76,14 +77,14 @@ class ActivityObservations : AppCompatActivity() {
     }
 
     private fun loadObservations() {
-        val list = dbHelper.getObservationsByHikeId(hikeId).toMutableList()
+        val list = dbManager.getObservationsByHikeId(hikeId).toMutableList()
         adapter = ObservationAdapter(list, object : ObservationAdapter.OnItemClickListener {
             override fun onDelete(observation: Observation, position: Int) {
                 AlertDialog.Builder(this@ActivityObservations)
                     .setTitle("Delete Observation")
                     .setMessage("Are you sure you want to delete this observation?")
                     .setPositiveButton("Delete") { _, _ ->
-                        dbHelper.deleteObservation(observation.id)
+                        dbManager.deleteObservation(observation.id)
                         list.removeAt(position)
                         adapter.notifyItemRemoved(position)
                     }
@@ -118,7 +119,7 @@ class ActivityObservations : AppCompatActivity() {
                         val newComment = edtComment.text.toString().trim()
                         val newCategory = spEditCategory.selectedItem?.toString()?.takeIf { it != "Select category" }
                         if (newObs.isNotEmpty()) {
-                            dbHelper.updateObservation(observation.id, newObs, newComment, newCategory)
+                            dbManager.updateObservation(observation.id, newObs, newComment, newCategory)
                             loadObservations()
                             Toast.makeText(this@ActivityObservations, "Observation updated", Toast.LENGTH_SHORT).show()
                         } else {

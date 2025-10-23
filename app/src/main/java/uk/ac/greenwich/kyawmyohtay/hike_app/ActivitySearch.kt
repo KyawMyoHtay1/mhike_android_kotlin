@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import uk.ac.greenwich.kyawmyohtay.hike_app.database.DatabaseManager
 
 class ActivitySearch : AppCompatActivity() {
 
@@ -19,7 +20,7 @@ class ActivitySearch : AppCompatActivity() {
 	private lateinit var btnSearch: Button
 	private lateinit var recyclerView: RecyclerView
 	private lateinit var tvNoResults: TextView
-	private lateinit var dbHelper: DatabaseHelper
+	private lateinit var dbManager: DatabaseManager
 	private lateinit var adapter: HikeAdapter
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,7 +37,7 @@ class ActivitySearch : AppCompatActivity() {
 		recyclerView.layoutManager = LinearLayoutManager(this)
 		tvNoResults = findViewById(R.id.tvNoResults)
 
-		dbHelper = DatabaseHelper(this)
+		dbManager = DatabaseManager(this)
 
 		btnSearch.setOnClickListener { runSearch() }
 	}
@@ -49,9 +50,9 @@ class ActivitySearch : AppCompatActivity() {
 		val date = etDate.text.toString().trim().ifEmpty { null }
 
 		val results = if (location == null && minLen == null && maxLen == null && date == null && namePref.isNotEmpty()) {
-			dbHelper.searchHikesByNamePrefix(namePref)
+			dbManager.searchHikesByName(namePref)
 		} else {
-			dbHelper.searchHikesAdvanced(
+			dbManager.searchHikesAdvanced(
 				name = namePref.ifEmpty { null },
 				location = location,
 				minLength = minLen,

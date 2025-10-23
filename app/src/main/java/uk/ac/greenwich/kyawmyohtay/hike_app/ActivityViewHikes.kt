@@ -9,11 +9,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import uk.ac.greenwich.kyawmyohtay.hike_app.database.DatabaseManager
 
 class ActivityViewHikes : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
-    private lateinit var dbHelper: DatabaseHelper
+    private lateinit var dbManager: DatabaseManager
     private lateinit var adapter: HikeAdapter
     private lateinit var btnResetDB: Button
     private lateinit var btnAddHike: Button
@@ -40,7 +41,7 @@ class ActivityViewHikes : AppCompatActivity() {
         btnSearch = findViewById(R.id.btnSearch)
         btnResetDB = findViewById(R.id.btnResetDB)
 
-        dbHelper = DatabaseHelper(this)
+        dbManager = DatabaseManager(this)
 
         loadHikes()
 
@@ -62,7 +63,7 @@ class ActivityViewHikes : AppCompatActivity() {
     }
 
     private fun loadHikes() {
-        val hikeList = dbHelper.getAllHikes().toMutableList()
+        val hikeList = dbManager.getAllHikes().toMutableList()
         adapter = HikeAdapter(hikeList, object : HikeAdapter.OnItemClickListener {
             override fun onEdit(hike: Hike) {
                 val intent = Intent(this@ActivityViewHikes, ActivityAddHike::class.java)
@@ -76,7 +77,7 @@ class ActivityViewHikes : AppCompatActivity() {
                     .setTitle(getString(R.string.confirm_delete))
                     .setMessage(getString(R.string.delete_hike_message, hike.name))
                     .setPositiveButton(getString(R.string.delete)) { _, _ ->
-                        dbHelper.deleteHike(hike.id)
+                        dbManager.deleteHike(hike.id)
                         hikeList.removeAt(position)
                         adapter.notifyItemRemoved(position)
                         Toast.makeText(
@@ -107,7 +108,7 @@ class ActivityViewHikes : AppCompatActivity() {
             .setTitle(getString(R.string.reset_database))
             .setMessage("Are you sure you want to delete all hikes? This cannot be undone.")
             .setPositiveButton(getString(R.string.yes)) { _, _ ->
-                dbHelper.deleteAllHikes()
+                dbManager.clearAllData()
                 loadHikes()
                 Toast.makeText(this, "All hikes deleted!", Toast.LENGTH_SHORT).show()
             }

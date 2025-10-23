@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import java.text.SimpleDateFormat
 import java.util.*
+import uk.ac.greenwich.kyawmyohtay.hike_app.database.DatabaseManager
 
 class ActivityAddHike : AppCompatActivity() {
 
@@ -26,14 +27,14 @@ class ActivityAddHike : AppCompatActivity() {
     private lateinit var etTags: EditText
     private lateinit var btnSubmit: Button
 
-    private lateinit var dbHelper: DatabaseHelper
+    private lateinit var dbManager: DatabaseManager
     private var hikeId: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_hike)
 
-        dbHelper = DatabaseHelper(this)
+        dbManager = DatabaseManager(this)
         bindViews()
         setupSpinners()
         setupDatePicker()
@@ -147,10 +148,10 @@ class ActivityAddHike : AppCompatActivity() {
             .setMessage(hikeDetailsMessage(hike))
             .setPositiveButton("Confirm") { _, _ ->
                 if (hikeId == -1) {
-                    dbHelper.insertHike(hike)
+                    dbManager.insertHike(hike)
                     Toast.makeText(this, getString(R.string.hike_saved), Toast.LENGTH_SHORT).show()
                 } else {
-                    dbHelper.updateHike(hike)
+                    dbManager.updateHike(hike)
                     Toast.makeText(this, getString(R.string.hike_updated), Toast.LENGTH_SHORT).show()
                 }
                 finish()
@@ -186,7 +187,7 @@ class ActivityAddHike : AppCompatActivity() {
     }
 
     private fun loadHikeForEditing(hikeId: Int) {
-        val hike = dbHelper.getHike(hikeId)
+        val hike = dbManager.getHikeById(hikeId)
         hike?.let {
             etHikeName.setText(it.name)
             etLocation.setText(it.location)
